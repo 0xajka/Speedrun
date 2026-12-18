@@ -1,6 +1,8 @@
 import type { Metered } from "../../atoms/deps.ts";
 import type { AtomBrief, Library } from "../../atoms/library.ts";
 import { EXAM_BATCH_SIZE } from "../../atoms/mapping/exam.ts";
+import { plainMaths } from "../../atoms/notation/latex.ts";
+import { mathsTokens } from "../../atoms/notation/tokens.ts";
 import { cleanPageText } from "../../research/clean.ts";
 import type { PageReader } from "../../research/page.ts";
 import type { ResearchRun } from "../../research/session.ts";
@@ -8,18 +10,50 @@ import { sha256 } from "../../run/inputs-hash.ts";
 import { mapPool } from "../../run/pool.ts";
 import { type BuiltSealedItem, buildSealedSet, sealedLine } from "../../sealed/build.ts";
 
-export const questionKey = (text: string) =>
-  text
-    .normalize("NFKC")
-    .toLowerCase()
-    .replace(/[\p{P}\s]+/gu, " ")
-    .trim();
+const OPERAND = /^(?:\.?\p{N}|[()]|(?:\p{L}|pi)(?:_[\p{L}\d]+)?$)/u;
+const OPERATOR = /^(?:\p{Sm}|!=|<=|>=|[()*/^_%-])$/u;
+const WORD_HYPHEN = /(?<=\p{L}{2})(?<!\bpi)-(?=\d)/gu;
+const LIST_MARKER = /(?:^|(?<=:))[ \t]*(?:\(?(?:\d+|[a-z])[.)]|[*•])[ \t]+/gimu;
+const DASH_BULLET = /^[ \t]*-[ \t]+(?=\p{L}+[ \t]+\p{L})|(?<=\n)[ \t]*-[ \t]+/gmu;
+
+function isOperand(token: string, operator: string) {
+  return OPERAND.test(token) || (/[*/^]/u.test(operator) && /^\p{L}/u.test(token));
+}
+
+export function questionKey(text: string): string {
+  const normalized = plainMaths(text).normalize("NFKC").toLowerCase().replaceAll("⁄", "/");
+  const tokens = mathsTokens(normalized.replace(WORD_HYPHEN, " "));
+  let key = "";
+  let joinNext = false;
+  for (const [i, token] of tokens.entries()) {
+    const operator = OPERATOR.test(token);
+    const joinLeft = operator && isOperand(tokens[i - 1] ?? "", token);
+    const next = tokens[i + 1] ?? "";
+    const joinRight = operator && (isOperand(next, token) || next === "-" || next === "+");
+    if (joinRight || (joinLeft && /[)%]/u.test(token)) || !/^\p{P}$/u.test(token)) {
+      key += joinNext || joinLeft ? token : ` ${token}`;
+    }
+    joinNext = joinRight;
+  }
+  return key.trim();
+}
 
 export function hiddenQuestions(items: readonly { readonly text: string }[]) {
   const hidden = [...new Set(items.map((item) => questionKey(item.text)).filter(Boolean))];
-  return (text: string) => {
+  const containsQuestion = (text: string) => {
     const body = ` ${questionKey(text)} `;
-    return hidden.some((q) => body.includes(` ${q} `));
+    return hidden.some(
+      (q) =>
+        body.includes(` ${q} `) ||
+        body.includes(` (${q} `) ||
+        body.includes(` ${q}) `) ||
+        body.includes(` (${q}) `),
+    );
+  };
+  return (text: string) => {
+    if (containsQuestion(text)) return true;
+    const unlisted = text.replace(LIST_MARKER, "").replace(DASH_BULLET, "");
+    return unlisted !== text && containsQuestion(unlisted);
   };
 }
 
