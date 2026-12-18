@@ -7,7 +7,7 @@
 | Input | First step | When to use it |
 | --- | --- | --- |
 | `--goal "…"` | Define the scope. | You need LAE to find sources and plan the lessons. |
-| `--produce --course FILE` | Prepare the script prompts. | You have a course file with facts and examples. |
+| `--produce --course FILE` | Prepare the script prompts. | You have a course file with facts and sources. |
 | `--produce --from DIR` | Check the scripts from a previous run. | You have approved scripts and want to add a voice or change the diagrams. |
 | `--replay DIR` | Check the files from a previous run. | You want to repeat a run with the same inputs. |
 
@@ -15,23 +15,27 @@ New goals use English. A replay keeps the original language.
 
 ## The three example videos
 
-The [course file](../../examples/course.json) contains one unit with three lessons. Each lesson has one topic. A topic specifies the facts, the example, a common error and the source.
+We ran LAE once per lesson with `--goal`, `--session` and `--short-clips`. We supplied local source pages with `--sources`.
 
-| Lesson | Example | Key idea |
+Each short concept script has three paragraphs. The first states the rule. The next two explain an example and a non-example. One detail changes, so the same rule gives a different answer.
+
+| What to check | Example | Non-example |
 | --- | --- | --- |
-| [Atoms](../../examples/atoms.vtt) | A sheet of aluminum foil looks like a line from the side. | Thousands of atoms fit across the thickness of the foil. |
-| [Echoes](../../examples/echolocation.vtt) | A bat calls once. The sound bounces off a moth. | The echo is the same sound on its way back to the bat. |
-| [Orbit](../../examples/orbit.vtt) | An astronaut releases a pen. The pen and the floor of the spacecraft fall together. | The gap between the pen and the floor stays almost the same. |
+| [Pure gold](../../examples/atoms.vtt) · Check each atom. | All six atoms are gold, so the sample is pure gold. | Five atoms are gold and one is copper. With two kinds of atoms, the sample cannot be pure gold. |
+| [Echo](../../examples/echolocation.vtt) · What made the second sound? | The sound of one clap bounces off a wall. You hear it again as an echo. | You clap again before the sound returns. Your hands make the second sound. |
+| [Falling pen](../../examples/orbit.vtt) · Watch the gap above the floor. | The pen and floor fall together. The gap stays the same, so the pen seems to float. | The floor stays still. The gap gets smaller, so you see the pen drop. |
 
-These videos use a course file. With this input, LAE skips the search for sources and the test with new problems. The video files include English narration and captions.
+LAE checks both cases before it writes the script. During [script review](../../src/pipeline/judges/instruction-review.ts), it checks that the narration states the rule and explains why the answer changes.
 
 ### Prepare the scripts
 
-1. Start a session from the root of the repository.
+The [course file](../../examples/course.json) combines the inputs from all three runs. With `--course`, LAE skips research, course planning and the test with new problems.
+
+1. Start a new session from the root of the repository.
 
    ```sh
    pnpm run pipeline --produce --course examples/course.json \
-     --session --stop-after scripts --out .storage/scripts
+     --session --short-clips --stop-after scripts --out .storage/scripts
    ```
 
 2. Open the first `*.request.json` file in the `exchange/` directory of the run.
