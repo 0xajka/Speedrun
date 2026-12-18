@@ -92,6 +92,20 @@ describe("courseVoice", () => {
     );
   });
 
+  it("spells pronunciations inline for a computer voice and ignores Cartesia pins", async () => {
+    const system: VoiceProfile = { ...base, provider: "system", modelId: "system-win32" };
+    const pinned = course([say("Taíno", "TY-ee-no")], {
+      modelId: "sonic-3.5",
+      pronunciationDictId: "pdict_old",
+    });
+    const result = await courseVoice(pinned, system, async () => {
+      throw new Error("a computer voice has no dictionary");
+    });
+    expect(result.profile).toMatchObject({ modelId: "system-win32", pronunciationDictId: null });
+    expect(result.pins).toMatchObject({ modelId: "system-win32", pronunciationDictId: null });
+    expect(spokenForVoice("The Taíno sailed.", result)).toBe("The TY-ee-no sailed.");
+  });
+
   it("refuses a script with a symbol the voice has no word for", async () => {
     const result = await courseVoice(course([]), base, null);
     expect(() => spokenForVoice("one ∑ two", result)).toThrow(/no spoken form/);

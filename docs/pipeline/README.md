@@ -108,6 +108,26 @@ Only `apiKey` is necessary. LAE uses this file for live gateway runs. Use `voice
 
 For Cartesia, set `CARTESIA_API_KEY` in `.env`. Use `CARTESIA_VOICE_ID` to select a voice. LAE uses Cartesia if there is no ElevenLabs file. A Cartesia profile with `--voice` takes priority.
 
+### Try narration without a paid voice account
+
+To test the pipeline before you set up ElevenLabs or Cartesia, add `--voice system`. LAE then narrates with the voice that is built into your computer. You need no voice account or key, and narration costs nothing. The scripts and checks still use the AI gateway.
+
+**This option is for testing only.** The built-in voices sound robotic, and on macOS the caption timings are estimates. Use ElevenLabs or Cartesia for courses that you publish.
+
+```sh
+pnpm run pipeline --goal "..." --live --short-clips --voice system --out .storage/atoms
+```
+
+- **Windows** uses the Windows speech voices through Windows PowerShell. Windows reports where each word starts, so the captions match the speech.
+- **macOS** uses `say`. LAE estimates the word timings from the length of each word.
+- **Other systems** use the bundled eSpeak NG voice.
+
+To choose a voice, set `SYSTEM_VOICE` in `.env` to its name, such as `Microsoft Zira Desktop` on Windows or `Samantha` on macOS. To list the Windows voices, run this command in PowerShell.
+
+```powershell
+Add-Type -AssemblyName System.Speech; (New-Object System.Speech.Synthesis.SpeechSynthesizer).GetInstalledVoices().VoiceInfo.Name
+```
+
 Keep keys and run directories out of Git.
 
 ## Inspect or replay a finished run

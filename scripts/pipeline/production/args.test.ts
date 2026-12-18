@@ -138,6 +138,10 @@ it("accepts a course with saved narration and an explicit storyboard stop", () =
     voice: "/project/v.json",
     replay: null,
   });
+  expect(parse(...base, "--produce", "--live", "--voice", "system")).toMatchObject({
+    voice: null,
+    builtInVoice: "system",
+  });
 });
 it.each([
   ["unspecified provider", base],
@@ -237,6 +241,12 @@ it("offers explicit local speech when continuing a session without supplied audi
     expect(() => parse(...flags, "--motion", "rail")).toThrow(/--motion/);
     expect(() => parse(...flags, "--stop-after", "scripts")).toThrow(/--voice/);
   }
+});
+
+it("accepts the computer's built-in voice for a session", () => {
+  const flags = ["--produce", "--course", "c", "--session", "--voice", "system", "--out", "out"];
+  expect(parse(...flags)).toMatchObject({ voice: null, builtInVoice: "system" });
+  expect(() => parse(...flags, "--takes", "audio")).toThrow(/--takes/);
 });
 
 it("builds a solved bank only from a researched goal after transfer", () => {

@@ -1,4 +1,5 @@
 import { synthesize } from "../audio/cartesia.ts";
+import { systemVoice, systemVoiceDeps } from "../audio/system-voice.ts";
 import type { VoiceProfile } from "../audio/voice-profile.ts";
 import { transcribe } from "../audio/whisper.ts";
 import { standInVoice } from "../model/stand-ins/voice.ts";
@@ -20,6 +21,10 @@ export function pickVoice(
   voice: VoiceProfile,
   apiKey: string | undefined,
 ): Synthesize {
+  if (voice.provider === "system") {
+    const deps = systemVoiceDeps(standInVoice);
+    return (text) => systemVoice(text, voice, deps);
+  }
   if (driver === "subscription-dev" || driver === "recorded") return standInVoice;
   const key = liveKey(driver, "CARTESIA_API_KEY", apiKey);
   return (text) => synthesize(text, voice, key);

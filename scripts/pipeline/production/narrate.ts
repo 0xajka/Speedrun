@@ -23,7 +23,7 @@ async function synthesize(ctx: VoiceContext, course: Course, scripts: Scripts) {
   const scriptsDir = join(run.dir, "scripts");
   const audioDir = join(run.dir, "audio");
   const profile =
-    layer.driver === "gateway" && !args.voice && !args.session && !args.replay
+    layer.driver === "gateway" && !args.voice && !args.builtInVoice && !args.session && !args.replay
       ? elevenLabsProfile()
       : null;
   if (profile) {
@@ -41,6 +41,7 @@ async function synthesize(ctx: VoiceContext, course: Course, scripts: Scripts) {
   const { results, pins, voice } = await voiceScripts({
     courseFile: course.file,
     profile: args.voice ?? undefined,
+    builtIn: args.builtInVoice,
     apiKey: env.CARTESIA_API_KEY,
     layer,
     record: run.record,
