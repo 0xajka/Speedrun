@@ -12,29 +12,38 @@ import { type BuiltSealedItem, buildSealedSet, sealedLine } from "../../sealed/b
 
 const OPERAND = /^(?:\.?\p{N}|\p{L}$|[()])/u;
 const OPERATOR = /^(?:\p{Sm}|!=|<=|>=|[()*/^_%-])$/u;
+const WORD_HYPHEN = /(?<=\p{L}{2})-(?=\d)/gu;
+const LIST_MARKER = /^[ \t]*(?:\d+[.)]|\*|-)[ \t]+/gmu;
 
 export function questionKey(text: string): string {
-  const tokens = mathsTokens(plainMaths(text).normalize("NFKC").toLowerCase().replaceAll("⁄", "/"));
+  const normalized = plainMaths(text).normalize("NFKC").toLowerCase().replaceAll("⁄", "/");
+  const tokens = mathsTokens(normalized.replace(WORD_HYPHEN, " "));
   let key = "";
-  let joined = false;
+  let joinNext = false;
   for (const [i, token] of tokens.entries()) {
     const operator = OPERATOR.test(token);
-    const left = operator && OPERAND.test(tokens[i - 1] ?? "");
+    const joinLeft = operator && OPERAND.test(tokens[i - 1] ?? "");
     const next = tokens[i + 1] ?? "";
-    const right = operator && (OPERAND.test(next) || next === "-" || next === "+");
-    if (right || (left && /[)%]/u.test(token)) || !/^\p{P}$/u.test(token)) {
-      key += joined || left ? token : ` ${token}`;
+    const joinRight = operator && (OPERAND.test(next) || next === "-" || next === "+");
+    if (joinRight || (joinLeft && /[)%]/u.test(token)) || !/^\p{P}$/u.test(token)) {
+      key += joinNext || joinLeft ? token : ` ${token}`;
     }
-    joined = right;
+    joinNext = joinRight;
   }
   return key.trim();
 }
 
 export function hiddenQuestions(items: readonly { readonly text: string }[]) {
   const hidden = [...new Set(items.map((item) => questionKey(item.text)).filter(Boolean))];
-  return (text: string) => {
+  const containsQuestion = (text: string) => {
     const body = ` ${questionKey(text)} `;
     return hidden.some((q) => body.includes(` ${q} `));
+  };
+  return (text: string) => {
+    if (containsQuestion(text)) return true;
+    if (!text.trim().includes("\n") && text.trimStart().startsWith("-")) return false;
+    const unlisted = text.replace(LIST_MARKER, "");
+    return unlisted !== text && containsQuestion(unlisted);
   };
 }
 
