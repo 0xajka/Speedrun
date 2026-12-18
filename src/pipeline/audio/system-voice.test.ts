@@ -7,6 +7,7 @@ import {
   systemVoice,
   systemVoiceProfile,
   wavSamples,
+  windowsOnsets,
   wordAtPosition,
 } from "./system-voice.ts";
 import { rejectTake, scriptTokens } from "./take-check.ts";
@@ -79,6 +80,22 @@ describe("word timings", () => {
     ]);
   });
 
+  it("rescales Windows marks to the written audio", () => {
+    // Marks and timings measured from Microsoft David on Windows for
+    // "One two three four five six seven eight nine ten." (speech from 0.12 s to 2.83 s of 3.64 s).
+    const reported = [0.274, 0.949, 1.459, 2.217, 2.934, 3.857, 4.684, 5.607, 6.172, 6.902];
+    const onsets = windowsOnsets(reported, 3.64);
+    expect(onsets[0]).toBeCloseTo(0.1, 2);
+    expect(onsets.at(-1)).toBeCloseTo(2.5, 2);
+    // "Check" in "Each dot stands for one tiny atom. Check all six." starts at 3.08 s.
+    expect(windowsOnsets([8.4185], 4.82)[0]).toBeCloseTo(3.05, 2);
+  });
+
+  it("keeps Windows marks inside the take when a voice reports differently", () => {
+    const onsets = windowsOnsets([1, 5, undefined, 10], 4);
+    expect(Math.max(...onsets.filter((s) => s !== undefined))).toBeLessThan(4);
+  });
+
   it("spreads estimated onsets across the voiced span", () => {
     const pcm = new Int16Array(SAMPLE_RATE * 2);
     pcm.set(tone(1), SAMPLE_RATE / 2);
@@ -108,11 +125,13 @@ describe("systemVoice", () => {
     const take = await systemVoice(
       text,
       voice,
-      deps("win32", "0,0.05\n4,0.3\n9,0.6\n12,0.8", runs),
+      deps("win32", "0,0.1378125\n4,0.826875\n9,1.65375\n12,2.205", runs),
     );
     expect(runs[0]?.[0]).toBe("powershell.exe");
     expect(runs[0]?.at(-1)).toBe("Microsoft Zira Desktop");
-    expect(take.starts).toEqual([0.05, 0.3, 0.6, 0.8]);
+    [0.05, 0.3, 0.6, 0.8].forEach((start, i) => {
+      expect(take.starts[i]).toBeCloseTo(start, 6);
+    });
     expect(take.durationSec).toBeCloseTo(1.5, 3);
     expect(rejectTake(take, scriptTokens(text))).toBeNull();
   });

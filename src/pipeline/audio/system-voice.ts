@@ -136,6 +136,27 @@ export function parseMarks(text: string, output: string): (number | undefined)[]
   return onsets;
 }
 
+// System.Speech reports AudioPosition as if the audio were 16 kHz 16-bit mono (32,000 bytes a
+// second), whatever format it writes. Measured on Windows with David and Zira at 22.05 and
+// 44.1 kHz: rescaling by the real byte rate puts each mark within 30 ms of the word's sound.
+const SAPI_REPORTED_BYTES_PER_SECOND = 32_000;
+const WAV_BYTES_PER_SECOND = SAMPLE_RATE * 2;
+
+/** Converts SAPI's word marks to seconds of the written audio, and keeps them inside the take. */
+export function windowsOnsets(
+  reported: readonly (number | undefined)[],
+  durationSec: number,
+): (number | undefined)[] {
+  const scaled = reported.map((s) =>
+    s === undefined ? s : (s * SAPI_REPORTED_BYTES_PER_SECOND) / WAV_BYTES_PER_SECOND,
+  );
+  const last = Math.max(0, ...scaled.filter((s) => s !== undefined));
+  if (last < durationSec) return scaled;
+  // A voice that reports differently would push words past the end; spread them over the take.
+  const fit = (durationSec * 0.9) / last;
+  return scaled.map((s) => (s === undefined ? s : s * fit));
+}
+
 const QUIET = 300;
 
 /** Spreads word onsets over the voiced part of a take by word length, for voices without timings. */
@@ -176,9 +197,9 @@ async function windowsTake(text: string, voice: VoiceProfile, deps: SystemVoiceD
       ...[textPath, wavPath, voice.voiceId],
     ]);
     const pcm = wavSamples(deps.readFile(wavPath));
-    const onsets = parseMarks(text, output.toString("utf8"));
-    if (!onsets.some((s) => s !== undefined)) throw new Error("systemVoice: no word timings");
-    return { pcm, onsets };
+    const reported = parseMarks(text, output.toString("utf8"));
+    if (!reported.some((s) => s !== undefined)) throw new Error("systemVoice: no word timings");
+    return { pcm, onsets: windowsOnsets(reported, pcm.length / SAMPLE_RATE) };
   });
 }
 
