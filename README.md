@@ -93,3 +93,7 @@ LAE makes one MP4 file and one VTT caption file for each topic and recap. Each v
 Run `pnpm check` to check the types, the code style and the offline tests.
 
 [Run options](docs/pipeline/README.md#run-controls) · [Inspect or replay a run](docs/pipeline/README.md#inspect-or-replay-a-finished-run) · [Agent inputs and outputs](docs/pipeline/agents.md)
+
+## License
+
+The [MIT License](LICENSE) covers the original code, prompts, documentation and examples. See [NOTICE](NOTICE) for third-party material.
