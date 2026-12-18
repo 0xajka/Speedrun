@@ -3,7 +3,7 @@ import type { EnvVars } from "../run/env.ts";
 import { readJsonFile } from "../run/json-file.ts";
 
 export interface VoiceProfile {
-  provider: "cartesia" | "local";
+  provider: "cartesia" | "local" | "system";
   voiceId: string;
   modelId: string;
   language: string;

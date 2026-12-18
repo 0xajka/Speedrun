@@ -1,5 +1,6 @@
 import { type CartesiaTake, SAMPLE_RATE } from "../../audio/cartesia.ts";
-import { scriptTokens, spreadOnsets } from "../../audio/take-check.ts";
+import { takeFromOnsets } from "../../audio/onsets.ts";
+import { scriptTokens } from "../../audio/take-check.ts";
 import type { VoiceProfile } from "../../audio/voice-profile.ts";
 import { loadSpeaker } from "./espeak.ts";
 import { LOCAL_VOICE_ID } from "./stand-in-piece.ts";
@@ -32,13 +33,6 @@ function wordAtCharacter(text: string): number[] {
   });
 }
 
-function speechEnd(samples: Int16Array, start: number, limit: number) {
-  const first = Math.floor(start * SAMPLE_RATE);
-  let frame = Math.floor(limit * SAMPLE_RATE);
-  while (frame > first && samples[frame - 1] === 0) frame--;
-  return frame > first ? frame / SAMPLE_RATE : limit;
-}
-
 export async function standInVoice(text: string): Promise<CartesiaTake> {
   const words = scriptTokens(text);
   if (words.length === 0) throw new Error("standInVoice: nothing to say");
@@ -69,19 +63,5 @@ export async function standInVoice(text: string): Promise<CartesiaTake> {
     pcm.set(chunk, offset);
     offset += chunk.length;
   }
-  const durationSec = frames / SAMPLE_RATE;
-  let previous = 0;
-  const raw = words.map((_, i) => {
-    previous = onsets[i] ?? previous;
-    return previous;
-  });
-  const { starts } = spreadOnsets(raw, [...raw.slice(1), durationSec], words);
-  const ends = starts.map((start, i) => speechEnd(pcm, start, starts[i + 1] ?? durationSec));
-  return {
-    words,
-    starts,
-    ends,
-    durationSec,
-    pcm: new Uint8Array(pcm.buffer),
-  };
+  return takeFromOnsets(words, onsets, pcm);
 }
