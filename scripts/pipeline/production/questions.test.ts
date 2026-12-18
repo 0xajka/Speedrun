@@ -106,3 +106,38 @@ it("recomputes coverage after removing giveaways, reserved questions and cross-t
   expect(result.omitted.map((o) => o.itemId)).toEqual(["two", "three", "four"]);
   expect(result.missing).toEqual(["two", "three", "four"]);
 });
+
+it.each([
+  ["What is 6 - 2?", "What is 6 / 2?"],
+  ["Is -5 less than zero?", "Is 5 less than zero?"],
+  ["What is 2²?", "What is 22?"],
+  ["What is 1.5?", "What is 1/5?"],
+  ["What is (2 + 3) * 4?", "What is 2 + 3 * 4?"],
+])("keeps distinct questions %s and %s in practice and across the holdout", (left, right) => {
+  const first = bank("one", left);
+  const second = bank("two", right);
+  expect(publishableQuestions([first, second], []).accepted).toEqual([
+    ...first.questions,
+    ...second.questions,
+  ]);
+  expect(publishableQuestions([second], [left]).accepted).toEqual(second.questions);
+  expect(publishableQuestions([first], [right]).accepted).toEqual(first.questions);
+});
+
+it.each([
+  ["What is 6 − 2?", "WHAT is 6-2!"],
+  ["What is 2²?", "What is 2 ^ 2?"],
+  ["What is ½?", "What is 1 / 2?"],
+  ["What is (2 + 3) × 4?", "What is (2+3)*4?"],
+  ["How many days?", "ＨＯＷ,  many-days!"],
+])("omits reformatted copies of %s, including embedded lesson questions", (stem, copy) => {
+  const first = bank("one", stem);
+  const second = bank("two", copy);
+  expect(publishableQuestions([first, second], []).omitted).toMatchObject([
+    { itemId: "two", reason: "duplicate question" },
+  ]);
+  const embedded = bank("three", `Try this: ${copy} Explain your answer.`);
+  expect(publishableQuestions([embedded], [stem]).omitted).toMatchObject([
+    { itemId: "three", reason: "repeats a lesson question" },
+  ]);
+});
