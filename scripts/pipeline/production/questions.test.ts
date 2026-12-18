@@ -111,6 +111,10 @@ it.each([
   ["What is 6 - 2?", "What is 6 / 2?"],
   ["Is -5 less than zero?", "Is 5 less than zero?"],
   ["What is 2²?", "What is 22?"],
+  ["What is 2?", "What is 2²?"],
+  ["- 5 + 1?", "5 + 1?"],
+  ["- x + 1?", "x + 1?"],
+  ["- .5 + 1?", ".5 + 1?"],
   ["What is 1.5?", "What is 1/5?"],
   ["What is (2 + 3) * 4?", "What is 2 + 3 * 4?"],
 ])("keeps distinct questions %s and %s in practice and across the holdout", (left, right) => {
@@ -130,6 +134,7 @@ it.each([
   ["What is ½?", "What is 1 / 2?"],
   ["What is (2 + 3) × 4?", "What is (2+3)*4?"],
   ["How many days?", "ＨＯＷ,  many-days!"],
+  ["What is COVID-19?", "What is COVID 19?"],
 ])("omits reformatted copies of %s, including embedded lesson questions", (stem, copy) => {
   const first = bank("one", stem);
   const second = bank("two", copy);
@@ -139,5 +144,17 @@ it.each([
   const embedded = bank("three", `Try this: ${copy} Explain your answer.`);
   expect(publishableQuestions([embedded], [stem]).omitted).toMatchObject([
     { itemId: "three", reason: "repeats a lesson question" },
+  ]);
+});
+
+it.each([
+  ["A week has how many days?", "- "],
+  ["6 - 2?", "1) "],
+  ["6 - 2?", "* "],
+  ["6 - 2?", "- "],
+])("recognizes a hidden question %s after a list marker %s", (stem, marker) => {
+  const copy = bank("copy", `Try this:\n${marker}${stem}`);
+  expect(publishableQuestions([copy], [stem]).omitted).toMatchObject([
+    { itemId: "copy", reason: "repeats a lesson question" },
   ]);
 });
