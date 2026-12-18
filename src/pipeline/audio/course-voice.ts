@@ -51,8 +51,17 @@ export async function courseVoice(
   createDictionary: CreateDictionary | null,
 ): Promise<CourseVoice> {
   const lexicon = courseLexicon(course);
-  const modelId = course.voice?.modelId || base.modelId;
   const items = dictionaryItems(lexicon);
+  if (base.provider === "system") {
+    // A computer voice has no Cartesia model or dictionary, so it spells pronunciations inline.
+    return {
+      profile: { ...base, pronunciationDictId: null },
+      lexicon,
+      inline: items.length > 0,
+      pins: { modelId: base.modelId, pronunciationDictId: null, lexiconHash: null },
+    };
+  }
+  const modelId = course.voice?.modelId || base.modelId;
   const { id, inline } = await dictionaryFor(course, items, createDictionary);
   return {
     profile: { ...base, modelId, pronunciationDictId: id },
