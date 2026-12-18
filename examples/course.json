@@ -8,131 +8,195 @@
       "lessons": [
         {
           "id": "SCI-1",
-          "title": "Atoms in a sheet of aluminum foil",
-          "statement": "An atom is one of the tiny parts that make up matter.",
-          "atoms": [
-            "An atom is one of the tiny parts that make up matter.",
-            "Everything we can touch is made of matter. Atoms make up the matter around us.",
-            "A single atom is too small to see with our eyes alone.",
-            "Aluminum atoms make up a sheet of aluminum foil. From the side, the edge of the sheet looks like a very thin line.",
-            "Thousands of aluminum atoms fit one above another from the top of a sheet of foil to the bottom. We can see the sheet but cannot see each atom."
-          ],
+          "title": "How to recognize pure gold",
+          "statement": "Individual atoms are extremely small.",
+          "atoms": ["Individual atoms are extremely small."],
           "introMisconception": null,
           "topics": [
             {
               "id": "SCI-1::atom",
-              "slug": "atom",
-              "term": "Atom",
+              "term": "Pure gold",
               "grain": "standalone",
-              "parentSlug": null,
-              "definition": "An atom is one of the tiny parts that make up matter.",
+              "parentId": null,
+              "definition": "An element is a chemical substance that is made up of only one type of atom.",
               "atoms": [
-                "Everything we can touch is made of matter. Atoms make up the matter around us.",
-                "A single atom is too small to see with our eyes alone.",
-                "Aluminum atoms make up a sheet of aluminum foil. From the side, the edge of the sheet looks like a very thin line.",
-                "Thousands of aluminum atoms fit one above another from the top of a sheet of foil to the bottom. We can see the sheet but cannot see each atom."
+                "An element is a chemical substance that is made up of only one type of atom.",
+                "Individual atoms are extremely small.",
+                "The smallest piece of an element that maintains the identity of that element is called an atom."
               ],
-              "example": {
-                "label": "a sheet of aluminum foil",
-                "why": "The edge looks like a thin line. Thousands of atoms fit from the top of the sheet to the bottom because each atom is so small."
-              },
+              "example": null,
               "closing": {
-                "mode": "misrule",
-                "mistakenBelief": "A thin sheet of aluminum foil has only one layer of atoms."
+                "mode": "bound",
+                "scopeLimit": "An element is a chemical substance that is made up of only one type of atom."
               },
-              "alternateNames": [],
+              "learnerCan": "Identify pure gold in two same-sized drawings by checking every atom. Show why replacing one gold atom with an atom of another kind changes the answer.",
+              "type": "concept",
+              "kit": {
+                "beats": [
+                  {
+                    "beat": "name and definition",
+                    "statements": [
+                      "An element is a chemical substance that is made up of only one type of atom.",
+                      "The smallest piece of an element that maintains the identity of that element is called an atom.",
+                      "Individual atoms are extremely small."
+                    ]
+                  },
+                  {
+                    "beat": "one example and why",
+                    "statements": [
+                      "An element is a chemical substance that is made up of only one type of atom.",
+                      "Individual atoms are extremely small."
+                    ]
+                  },
+                  {
+                    "beat": "nearest contrast",
+                    "statements": [
+                      "An element is a chemical substance that is made up of only one type of atom."
+                    ]
+                  }
+                ],
+                "otherNames": [],
+                "sayAs": [],
+                "exhibits": [],
+                "imageKind": "drawn"
+              },
               "sources": [
+                "https://www.sciencelearn.org.nz/resources/363-chemicals-everywhere",
+                "https://www.britannica.com/science/atom",
+                "https://chemed.chem.purdue.edu/genchem/topicreview/bp/ch2/mix.html",
+                "https://opentextbc.ca/introductorychemistry/chapter/atomic-theory",
+                "https://www.iaea.org/newscenter/news/what-is-an-atom",
                 "https://openstax.org/books/chemistry-2e/pages/1-2-phases-and-classification-of-matter",
-                "https://www.alufoil.org/about-alufoil",
-                "https://periodic-table.rsc.org/element/13/aluminium"
-              ],
-              "parentId": null
+                "https://pressbooks-dev.oer.hawaii.edu/biology/chapter/atoms-isotopes-ions-and-molecules-the-building-blocks"
+              ]
             }
-          ]
+          ],
+          "bigIdea": "Check the kind of every atom. Compare two drawings of a sample, replacing one gold atom with one copper atom in the second drawing."
         },
         {
           "id": "SCI-2",
-          "title": "How a bat hears an echo",
-          "statement": "An echo is a sound that comes back after it bounces off an object.",
+          "title": "An echo or another clap?",
+          "statement": "In audio signal processing and acoustics, an echo is a reflection of sound that arrives at the listener with a delay after the direct sound.",
           "atoms": [
-            "An echo is a sound that comes back after it bounces off an object.",
-            "Sound travels through the air from the place where it starts.",
-            "When sound hits an object, some of the sound can bounce back.",
-            "A bat makes a call. The sound reaches a moth. A part of the sound bounces off the moth and returns to the bat.",
-            "The bat hears its own call again. An echo does not require a second call."
+            "In audio signal processing and acoustics, an echo is a reflection of sound that arrives at the listener with a delay after the direct sound."
           ],
           "introMisconception": null,
           "topics": [
             {
               "id": "SCI-2::echo",
-              "slug": "echo",
               "term": "Echo",
               "grain": "standalone",
-              "parentSlug": null,
-              "definition": "An echo is a sound that comes back after it bounces off an object.",
+              "parentId": null,
+              "definition": "In audio signal processing and acoustics, an echo is a reflection of sound that arrives at the listener with a delay after the direct sound.",
               "atoms": [
-                "Sound travels through the air from the place where it starts.",
-                "When sound hits an object, some of the sound can bounce back.",
-                "A bat makes a call. The sound reaches a moth. A part of the sound bounces off the moth and returns to the bat.",
-                "The bat hears its own call again. An echo does not require a second call."
+                "In audio signal processing and acoustics, an echo is a reflection of sound that arrives at the listener with a delay after the direct sound."
               ],
-              "example": {
-                "label": "a bat and a moth",
-                "why": "The bat calls once and falls silent. It hears the sound again because part of its own call bounces off the moth and returns."
-              },
+              "example": null,
               "closing": {
-                "mode": "misrule",
-                "mistakenBelief": "A bat must call again to hear the sound a second time."
+                "mode": "bound",
+                "scopeLimit": "In audio signal processing and acoustics, an echo is a reflection of sound that arrives at the listener with a delay after the direct sound."
               },
-              "alternateNames": [],
-              "sources": ["https://www.nps.gov/subjects/bats/echolocation.htm"],
-              "parentId": null
+              "learnerCan": "Identify a delayed return of the original sound after it reflects from a surface.",
+              "type": "concept",
+              "kit": {
+                "beats": [
+                  {
+                    "beat": "name and definition",
+                    "statements": [
+                      "In audio signal processing and acoustics, an echo is a reflection of sound that arrives at the listener with a delay after the direct sound."
+                    ]
+                  },
+                  {
+                    "beat": "one example and why",
+                    "statements": []
+                  },
+                  {
+                    "beat": "nearest contrast",
+                    "statements": [
+                      "In audio signal processing and acoustics, an echo is a reflection of sound that arrives at the listener with a delay after the direct sound."
+                    ]
+                  }
+                ],
+                "otherNames": [],
+                "sayAs": [],
+                "exhibits": [],
+                "imageKind": "drawn"
+              },
+              "sources": [
+                "https://en.wikipedia.org/wiki/Echo",
+                "https://www.physicsclassroom.com/class/sound/Lesson-2/The-Speed-of-Sound",
+                "https://www.siyavula.com/read/za/physical-sciences/grade-10/sound/10-sound-02"
+              ]
             }
-          ]
+          ],
+          "bigIdea": "To recognize an echo, find out whether the first sound bounced back to your ears or someone made a new sound."
         },
         {
           "id": "SCI-3",
-          "title": "Why a pen looks like it floats",
-          "statement": "A gap is the space between two things.",
+          "title": "Why a falling pen can look like it floats",
+          "statement": "If a person let go of an object at the beginning of the fall, the person and the object would fall at the same acceleration.",
           "atoms": [
-            "A gap is the space between two things.",
-            "If two things move in the same direction at the same speed, the gap between them stays the same.",
-            "An astronaut lets go of a pen without a push inside a spacecraft in orbit.",
-            "The pen and the floor both fall toward Earth at almost the same rate.",
-            "The gap between the pen and the floor hardly changes. The astronaut sees the pen appear to float even though it falls."
+            "If a person let go of an object at the beginning of the fall, the person and the object would fall at the same acceleration."
           ],
           "introMisconception": null,
           "topics": [
             {
-              "id": "SCI-3::orbit",
-              "slug": "orbit",
-              "term": "Gap",
+              "id": "SCI-3::pen",
+              "term": "Apparent floating above a floor",
               "grain": "standalone",
-              "parentSlug": null,
-              "definition": "A gap is the space between two things.",
+              "parentId": null,
+              "definition": "If a person let go of an object at the beginning of the fall, the person and the object would fall at the same acceleration.",
               "atoms": [
-                "If two things move in the same direction at the same speed, the gap between them stays the same.",
-                "An astronaut lets go of a pen without a push inside a spacecraft in orbit.",
-                "The pen and the floor both fall toward Earth at almost the same rate.",
-                "The gap between the pen and the floor hardly changes. The astronaut sees the pen appear to float even though it falls."
+                "A pencil set in midair remains there as if no force were acting on it.",
+                "Earth’s gravity pulls objects downward toward the surface.",
+                "If a person let go of an object at the beginning of the fall, the person and the object would fall at the same acceleration."
               ],
-              "example": {
-                "label": "a pen in a spacecraft",
-                "why": "The floor falls with the pen. The gap hardly changes, so the pen seems to float above the floor."
-              },
+              "example": null,
               "closing": {
-                "mode": "misrule",
-                "mistakenBelief": "If the pen seems to float above the floor, the pen cannot be falling."
+                "mode": "bound",
+                "scopeLimit": "If a person let go of an object at the beginning of the fall, the person and the object would fall at the same acceleration."
               },
-              "alternateNames": [],
+              "learnerCan": "Decide whether a released pen appears to float from the change in its distance above the floor.",
+              "type": "principle",
+              "kit": {
+                "beats": [
+                  {
+                    "beat": "the rule",
+                    "statements": [
+                      "If a person let go of an object at the beginning of the fall, the person and the object would fall at the same acceleration."
+                    ]
+                  },
+                  {
+                    "beat": "what each part means",
+                    "statements": [
+                      "A pencil set in midair remains there as if no force were acting on it."
+                    ]
+                  },
+                  {
+                    "beat": "where it stops holding",
+                    "statements": ["Earth’s gravity pulls objects downward toward the surface."]
+                  }
+                ],
+                "otherNames": [],
+                "sayAs": [],
+                "exhibits": [],
+                "imageKind": "drawn"
+              },
               "sources": [
-                "https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-microgravity-2/"
-              ],
-              "parentId": null
+                "https://openstax.org/books/astronomy-2e/pages/24-1-introducing-general-relativity",
+                "https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-microgravity-2",
+                "https://en.wikipedia.org/wiki/Weightlessness",
+                "https://openstax.org/books/university-physics-volume-1/pages/3-5-free-fall",
+                "https://www.physicsclassroom.com/tutorial/circular-and-satellite-motion/satellite-motion/weightlessness-in-orbit",
+                "https://www.astronomy.ohio-state.edu/pogge.1/Ast161/Unit4/gravity.html"
+              ]
             }
-          ]
+          ],
+          "bigIdea": "A pen released without a push looks like it floats when the floor falls with it and the gap between them hardly changes."
         }
       ]
     }
-  ]
+  ],
+  "depth": "working",
+  "audience": "Beginners"
 }
