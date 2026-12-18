@@ -17,11 +17,11 @@ New goals use English. A replay keeps the original language.
 
 The [course file](../../examples/course.json) contains one unit with three lessons. Each lesson has one topic. A topic specifies the facts, the example, a common error and the source.
 
-| Lesson | What changes | What stays the same |
+| Lesson | Example | Key idea |
 | --- | --- | --- |
-| [Hydrogen](../../examples/atoms.vtt) | The electron leaves the atom. | The nucleus still has one proton. |
-| [Echolocation](../../examples/echolocation.vtt) | The moth moves closer. The echo returns sooner. | Sound travels at the same speed. |
-| [Free fall](../../examples/orbit.vtt) | The astronaut releases the pen. | The pen and the floor fall at almost the same rate. |
+| [Atoms](../../examples/atoms.vtt) | A sheet of aluminum foil looks like a line from the side. | Thousands of atoms fit across the thickness of the foil. |
+| [Echoes](../../examples/echolocation.vtt) | A bat calls once. The sound bounces off a moth. | The echo is the same sound on its way back to the bat. |
+| [Orbit](../../examples/orbit.vtt) | An astronaut releases a pen. The pen and the floor of the spacecraft fall together. | The gap between the pen and the floor stays almost the same. |
 
 These videos use a course file. With this input, LAE skips the search for sources and the test with new problems. The video files include English narration and captions.
 

@@ -2,26 +2,26 @@
 
 LAE makes a video course from a learning goal. Each topic has a separate video with narration, diagrams and captions.
 
-This branch uses English. For courses in Spanish, use the [Spanish branch](https://github.com/AustinAWay/LEA-1/tree/spanish).
+This branch uses English. For courses in Spanish, use the [Spanish branch](https://github.com/AustinAWay/Speedrun/tree/spanish).
 
-## Watch the lessons
+## Three short science lessons
 
-Each lesson takes about 30 seconds. Select a picture to play it. Select **CC** to read the captions.
+Each video explains one idea in about 30 seconds. Select a picture to play the video. Select **CC** to read the captions.
 
-| [How an atom gets a charge][atom] | [How a bat finds a moth][bat] | [Why objects float in orbit][orbit] |
+| [The size of an atom][atom] | [How an echo forms][bat] | [A pen in orbit][orbit] |
 | :---: | :---: | :---: |
-| [![An electron leaves a hydrogen atom. Play the 29-second video.](examples/atoms.png)][atom] | [![A bat receives an echo from a moth. Play the 30-second video.](examples/echolocation.png)][bat] | [![An astronaut releases a pen. Play the 30-second video.](examples/orbit.png)][orbit] |
-| [MP4](examples/atoms.mp4) · [CC](examples/atoms.vtt "English captions for the hydrogen lesson") | [MP4](examples/echolocation.mp4) · [CC](examples/echolocation.vtt "English captions for the echolocation lesson") | [MP4](examples/orbit.mp4) · [CC](examples/orbit.vtt "English captions for the free fall lesson") |
+| [![A close view shows the atoms in a sheet of aluminum foil.](examples/atoms.png)][atom] | [![A bat sends out a call. The sound bounces off a moth and returns to the bat.](examples/echolocation.png)][bat] | [![A pen and the floor of a spacecraft fall together.](examples/orbit.png)][orbit] |
+| [MP4](examples/atoms.mp4) · [CC](examples/atoms.vtt "English captions for atoms in foil") | [MP4](examples/echolocation.mp4) · [CC](examples/echolocation.vtt "English captions for echoes") | [MP4](examples/orbit.mp4) · [CC](examples/orbit.vtt "English captions for the pen in orbit") |
 
-[atom]: https://cdn.jsdelivr.net/gh/AustinAWay/LEA-1@5d222d3a84d8e9f3503df0f22a42892b393978f3/examples/atoms.mp4
-[bat]: https://cdn.jsdelivr.net/gh/AustinAWay/LEA-1@5d222d3a84d8e9f3503df0f22a42892b393978f3/examples/echolocation.mp4
-[orbit]: https://cdn.jsdelivr.net/gh/AustinAWay/LEA-1@5d222d3a84d8e9f3503df0f22a42892b393978f3/examples/orbit.mp4
+[atom]: https://cdn.jsdelivr.net/gh/AustinAWay/Speedrun@871b595b5f0fbef2bd56378103cdcc5edf3dc499/examples/atoms.mp4
+[bat]: https://cdn.jsdelivr.net/gh/AustinAWay/Speedrun@871b595b5f0fbef2bd56378103cdcc5edf3dc499/examples/echolocation.mp4
+[orbit]: https://cdn.jsdelivr.net/gh/AustinAWay/Speedrun@871b595b5f0fbef2bd56378103cdcc5edf3dc499/examples/orbit.mp4
 
 The [course file](examples/course.json) contains the facts, examples and sources for all three lessons.
 
 ## How the pipeline works
 
-For the hydrogen lesson, the learner must explain how a neutral atom gets a positive charge. The lesson shows the two opposite charges first. Then the electron leaves. The number of protons stays the same.
+The first lesson shows how small an atom is. From the side, a sheet of aluminum foil looks like a line. Yet thousands of atoms fit between the top and bottom of that sheet.
 
 When you start with a goal, LAE follows this sequence.
 
@@ -74,7 +74,7 @@ Use the course file to prepare three prompts. This command stops before the firs
 4. Generate the videos and practice questions.
 
    ```sh
-   pnpm run pipeline --goal "How a neutral hydrogen atom gets a positive charge" \
+   pnpm run pipeline --goal "The size of an atom compared with the thickness of aluminum foil" \
      --live --questions --out .storage/atoms
    ```
 
