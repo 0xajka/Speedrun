@@ -1,6 +1,8 @@
 import type { Metered } from "../../atoms/deps.ts";
 import type { AtomBrief, Library } from "../../atoms/library.ts";
 import { EXAM_BATCH_SIZE } from "../../atoms/mapping/exam.ts";
+import { plainMaths } from "../../atoms/notation/latex.ts";
+import { mathsTokens } from "../../atoms/notation/tokens.ts";
 import { cleanPageText } from "../../research/clean.ts";
 import type { PageReader } from "../../research/page.ts";
 import type { ResearchRun } from "../../research/session.ts";
@@ -8,12 +10,25 @@ import { sha256 } from "../../run/inputs-hash.ts";
 import { mapPool } from "../../run/pool.ts";
 import { type BuiltSealedItem, buildSealedSet, sealedLine } from "../../sealed/build.ts";
 
-export const questionKey = (text: string) =>
-  text
-    .normalize("NFKC")
-    .toLowerCase()
-    .replace(/[\p{P}\s]+/gu, " ")
-    .trim();
+const OPERAND = /^(?:\.?\p{N}|\p{L}$|[()])/u;
+const OPERATOR = /^(?:\p{Sm}|!=|<=|>=|[()*/^_%-])$/u;
+
+export function questionKey(text: string): string {
+  const tokens = mathsTokens(plainMaths(text).normalize("NFKC").toLowerCase().replaceAll("⁄", "/"));
+  let key = "";
+  let joined = false;
+  for (const [i, token] of tokens.entries()) {
+    const operator = OPERATOR.test(token);
+    const left = operator && OPERAND.test(tokens[i - 1] ?? "");
+    const next = tokens[i + 1] ?? "";
+    const right = operator && (OPERAND.test(next) || next === "-" || next === "+");
+    if (right || (left && /[)%]/u.test(token)) || !/^\p{P}$/u.test(token)) {
+      key += joined || left ? token : ` ${token}`;
+    }
+    joined = right;
+  }
+  return key.trim();
+}
 
 export function hiddenQuestions(items: readonly { readonly text: string }[]) {
   const hidden = [...new Set(items.map((item) => questionKey(item.text)).filter(Boolean))];
