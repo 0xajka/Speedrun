@@ -1,0 +1,118 @@
+{
+  "courseName": "Playing in time",
+  "courseCode": "MINI",
+  "units": [
+    {
+      "unit": 1,
+      "title": "Playing together",
+      "lessons": [
+        {
+          "id": "MINI-rhythm",
+          "title": "1.1  Tools for keeping time",
+          "statement": "Players can find the pulse and agree on a speed.",
+          "atoms": ["A beat is a unit of musical time.", "Timing aids help players stay together."],
+          "introMisconception": "Some players expect a timing aid to set the speed. It can also track beats at a speed they choose.",
+          "bannedLabels": ["time signature", " "],
+          "topics": [
+            {
+              "id": "MINI-rhythm::timing-aid",
+              "term": "Timing aid",
+              "grain": "class",
+              "parentId": null,
+              "definition": "A timing aid helps a player follow the beat.",
+              "atoms": [
+                "A timing aid can mark each new beat.",
+                "a beat is a unit of musical time."
+              ],
+              "example": { "label": "a click track", "why": "its clicks mark each beat" },
+              "closing": {
+                "mode": "bound",
+                "scopeLimit": "A list of song titles gives no cue to follow the beat."
+              }
+            },
+            {
+              "id": "MINI-rhythm::click-track",
+              "term": "Click track",
+              "grain": "standalone",
+              "parentId": "MINI-rhythm::timing-aid",
+              "definition": "A click track plays short sounds to mark the beat.",
+              "atoms": ["Faster clicks mean a quicker beat."],
+              "example": {
+                "label": "a recorded \"tick\" loop",
+                "why": "one tick marks each beat"
+              },
+              "closing": {
+                "mode": "contrast",
+                "compareWith": "MINI-rhythm::beat-counter",
+                "decidingProperty": "hearing a sound versus reading a count"
+              }
+            },
+            {
+              "id": "MINI-rhythm::beat-counter",
+              "term": "Beat (pulse) counter",
+              "grain": "standalone",
+              "parentId": "MINI-rhythm::timing-aid",
+              "definition": "A beat counter displays the current beat number.",
+              "atoms": ["The count starts again with each new bar."],
+              "example": null,
+              "closing": {
+                "mode": "contrast",
+                "compareWith": "MINI-rhythm::click-track",
+                "decidingProperty": "reading the beat number versus hearing a click"
+              },
+              "alternateNames": ["pulse display"]
+            },
+            {
+              "id": "MINI-rhythm::tempo-marking",
+              "term": "Tempo/speed marking",
+              "grain": "standalone",
+              "parentId": null,
+              "definition": "A tempo marking draws bigger symbols for bigger values.",
+              "atoms": [],
+              "example": {
+                "label": "a printed speed of sixty beats per minute",
+                "why": "the number calls for one beat each second"
+              },
+              "closing": {
+                "mode": "contrast",
+                "compareWith": "MINI-silence::rest-symbol",
+                "decidingProperty": "setting the speed versus marking silence"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "unit": 2,
+      "title": "Written music",
+      "lessons": [
+        {
+          "id": "MINI-silence",
+          "title": "Written music",
+          "statement": "A rest symbol tells a player when to pause.",
+          "atoms": [],
+          "introMisconception": null,
+          "topics": [
+            {
+              "id": "MINI-silence::rest-symbol",
+              "term": "Rest symbol",
+              "grain": "standalone",
+              "parentId": null,
+              "definition": "A rest symbol marks a span of silence in written music.",
+              "atoms": ["A rest symbol has a duration."],
+              "example": {
+                "label": "the short mark in a drum part",
+                "why": "it calls for one silent beat"
+              },
+              "closing": {
+                "mode": "misrule",
+                "mistakenBelief": "Some think a rest stops the beat. The beat goes on while the player stays silent."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

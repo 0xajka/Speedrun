@@ -1,0 +1,11 @@
+node_modules/
+.env
+.env.*
+!.env.example
+.storage/
+coverage/
+dist/
+*.tsbuildinfo
+__pycache__/
+*.pyc
+.DS_Store

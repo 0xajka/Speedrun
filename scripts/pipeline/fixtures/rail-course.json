@@ -1,0 +1,78 @@
+{
+  "courseName": "Compare distance and displacement along a straight track",
+  "courseCode": "GOAL",
+  "units": [
+    {
+      "unit": 1,
+      "title": "Motion along a line",
+      "lessons": [
+        {
+          "id": "GOAL-1",
+          "title": "1.1 Distance and displacement",
+          "statement": "You can travel a long way and end up right where you started. Distance counts every meter traveled. Displacement depends on the endpoints alone.",
+          "atoms": [
+            "Distance includes every stretch traveled, even when the traveler retraces part of a route.",
+            "Displacement depends only on the starting and ending positions. Returning to the starting point makes it zero."
+          ],
+          "introMisconception": null,
+          "topics": [
+            {
+              "id": "GOAL-1::t-4ea3addf0438dedf9d511cec",
+              "slug": "t-4ea3addf0438dedf9d511cec",
+              "term": "Distance",
+              "grain": "standalone",
+              "parentSlug": null,
+              "definition": "Distance is the total length of the path an object travels.",
+              "atoms": [
+                "To find the distance traveled, add the lengths of all parts of the trip.",
+                "Each stretch adds to the total. Turning around adds another stretch.",
+                "A model train rolls twelve meters from a platform, then backs up twelve meters to that platform on the same track.",
+                "After the first stretch, the train has traveled twelve meters. The two stretches together give a distance of twenty-four meters."
+              ],
+              "example": {
+                "label": "a model train",
+                "why": "It travels twelve meters out from a platform and twelve meters back. Both lengths count, so the train covers twenty-four meters on twelve meters of track."
+              },
+              "closing": {
+                "mode": "misrule",
+                "mistakenBelief": "Retracing a route subtracts meters from the distance traveled."
+              },
+              "alternateNames": [],
+              "sources": ["P1", "P2", "P3", "P4"],
+              "parentId": null
+            },
+            {
+              "id": "GOAL-1::t-d46db7b675af0c42aa12135d",
+              "slug": "t-d46db7b675af0c42aa12135d",
+              "term": "Displacement",
+              "grain": "standalone",
+              "parentSlug": null,
+              "definition": "Displacement compares a final position with its starting position. It tells how far and in which direction the end lies from the start.",
+              "atoms": [
+                "On a line, displacement equals the ending position minus the starting position.",
+                "When numbers rise toward the right, negative displacement means a shift left.",
+                "A track inspector walks from the eight meter mark to the three meter mark. The marks increase to the right.",
+                "Three minus eight is negative five. The inspector has shifted five meters left from the starting point.",
+                "When the start and finish are the same, the displacement is zero even if the traveler covered a long path."
+              ],
+              "example": {
+                "label": "a track inspector",
+                "why": "The inspector walks from the eight meter mark to the three meter mark on a line numbered to the right. The change is negative five meters, or five meters to the left."
+              },
+              "closing": {
+                "mode": "contrast",
+                "partnerSlug": "t-4ea3addf0438dedf9d511cec",
+                "decidingProperty": "Displacement depends on the start and finish alone. Distance counts the entire path. On a trip back to the start, displacement is zero while the distance includes both legs.",
+                "compareWith": "GOAL-1::t-4ea3addf0438dedf9d511cec",
+                "partnerTerm": "Distance"
+              },
+              "alternateNames": [],
+              "sources": ["P1", "P2", "P3", "P4"],
+              "parentId": null
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
